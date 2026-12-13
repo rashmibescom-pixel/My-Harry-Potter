@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MY HARRY POTTER - Ultimate Wizarding World</title>
+<style>
+:root{
+--gold:#e7c36c;--dark:#100d19;--panel:#21192b;
+--red:#76232c;--green:#20503b;--blue:#273e70;
+--yellow:#80621e;--white:#f8edcf;
+}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:var(--dark);color:var(--white);font-family:Georgia,serif}
+button{background:linear-gradient(135deg,#573a26,#261c30);border:1px solid var(--gold);color:#ffe6a4;padding:11px 15px;border-radius:8px;cursor:pointer;margin:4px;transition:.2s}
+button:hover{background:#a37432;color:white;transform:translateY(-2px)}
+header{text-align:center;padding:25px;background:linear-gradient(90deg,#160e20,#4b281e,#160e20);border-bottom:3px solid var(--gold)}
+header h1{font-size:clamp(28px,6vw,58px);color:var(--gold);margin:5px}
+nav{position:sticky;top:0;z-index:20;background:#21172b;padding:10px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px;border-bottom:1px solid var(--gold)}
+nav button{font-size:12px;padding:9px}
+section{padding:45px 5%;border-bottom:1px solid #55452e;scroll-margin-top:75px}
+h2{color:var(--gold);font-size:30px}
+h3{color:#f0cf82}
+p{line-height:1.7}
+.hero{text-align:center;min-height:550px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(#100b1acc,#100b1add),url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1600') center/cover}
+.hero h1{font-size:clamp(40px,7vw,75px);color:var(--gold);text-shadow:3px 4px black}
+.hero p{max-width:700px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid #70552f;border-radius:13px;padding:17px;text-align:center}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.card button{font-size:12px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.gallery img{width:100%;height:170px;object-fit:cover;border-radius:9px;cursor:pointer}
+.gallery img:hover{transform:scale(1.04)}
+.house{padding:25px;text-align:center;border-radius:14px}
+.gry{background:#761e2a}.sly{background:#164b36}
+.rav{background:#243e70}.huf{background:#81601c}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#181323;color:white;border:1px solid var(--gold);border-radius:7px}
+textarea{min-height:120px}
+.result{padding:20px;background:#281e30;border:1px solid var(--gold);border-radius:12px;margin:15px 0}
+.small{font-size:12px;color:#c9b98e}
+.badge{display:inline-block;background:#362b3a;padding:6px 12px;border-radius:20px;color:var(--gold);margin:4px}
+footer{text-align:center;padding:40px;color:var(--gold)}
+#topBtn{position:fixed;bottom:15px;right:15px;z-index:30}
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+<h1>⚡ MY HARRY POTTER ⚡</h1>
+<h3>THE ULTIMATE WIZARDING WORLD</h3>
+<p>HOGWARTS SCHOOL OF WITCHCRAFT AND WIZARDRY</p>
+<div id="welcome">Welcome, young wizard!</div>
+</header>
+
+<nav id="navigation">
+<button onclick="go('home')">🏰 Home</button>
+<button onclick="go('register')">📝 Register</button>
+<button onclick="go('sorting')">🎩 Sorting Hat</button>
+<button onclick="go('houses')">🏠 Houses</button>
+<button onclick="go('profile')">🧙 Profile</button>
+<button onclick="go('characters')">👥 Characters</button>
+<button onclick="go('spells')">✨ Spells</button>
+<button onclick="go('potions')">🧪 Potions</button>
+<button onclick="go('creatures')">🐉 Creatures</button>
+<button onclick="go('castle')">🏰 Castle</button>
+<button onclick="go('map')">🗺️ Map</button>
+<button onclick="go('quidditch')">🏆 Quidditch</button>
+<button onclick="go('games')">🎮 Games</button>
+<button onclick="go('trivia')">🧠 Trivia</button>
+<button onclick="go('patronus')">🦌 Patronus</button>
+<button onclick="go('wand')">🪄 Wand Shop</button>
+<button onclick="go('shopping')">🛍️ Shops</button>
+<button onclick="go('prophecy')">🔮 Prophecies</button>
+<button onclick="go('books')">📚 Books</button>
+<button onclick="go('movies')">🎬 Movies</button>
+<button onclick="go('gallery')">🖼️ Gallery</button>
+<button onclick="go('prophet')">📰 Daily Prophet</button>
+<button onclick="go('secrets')">🔐 Secrets</button>
+<button onclick="go('diary')">📔 Diary</button>
+<button onclick="go('achievements')">🏅 Awards</button>
+<button onclick="go('founder')">👑 Founder</button>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+<h1>WELCOME TO HOGWARTS</h1>
+<h2>YOUR MAGICAL JOURNEY BEGINS HERE</h2>
+<p>Enter the world of witches and wizards. Discover mysterious places, learn extraordinary spells, explore magical creatures and find your true Hogwarts identity.</p>
+<button onclick="go('sorting')">🎩 BEGIN YOUR SORTING CEREMONY</button>
+<button onclick="go('wand')">🪄 FIND YOUR WAND</button>
+<button onclick="go('map')">🗺️ EXPLORE THE CASTLE</button>
+<button onclick="go('gallery')">🖼️ DISCOVER THE GALLERY</button>
+<button onclick="dailyFact()">✨ MAGICAL FACT OF THE DAY</button>
+<div id="daily" class="result">A magical adventure is waiting!</div>
+</section>
+
+<!-- REGISTER -->
+<section id="register">
+<h2>📜 YOUR HOGWARTS ADMISSION LETTER</h2>
+<p>Enter your details to create your wizard profile.</p>
+<input id="studentName" placeholder="Enter your wizard name">
+<input id="studentAge" type="number" placeholder="Enter your age">
+<input id="studentCity" placeholder="Enter your hometown">
+<select id="studentBlood">
+<option>Choose magical background</option>
+<option>Muggle-born</option>
+<option>Half-blood</option>
+<option>Pure-blood</option>
+</select>
+<button onclick="register()">ACCEPT HOGWARTS ADMISSION</button>
+<button onclick="clearRegistration()">CLEAR FORM</button>
+<div id="admission" class="result">Your Hogwarts letter will appear here.</div>
+</section>
+
+<!-- SORTING -->
+<section id="sorting">
+<h2>🎩 THE GREAT SORTING HAT CEREMONY</h2>
+<p>Answer five questions. The Sorting Hat will decide your house!</p>
+<div id="questionArea"></div>
+<div id="answerArea"></div>
+<div id="sortResult" class="result">Your ceremony has not started.</div>
+<button onclick="startSorting()">🔄 RESTART CEREMONY</button>
+</section>
+
+<!-- HOUSES -->
+<section id="houses">
+<h2>🏠 THE FOUR GREAT HOUSES</h2>
+<div class="grid">
+<div class="house gry"><h2>🦁 GRYFFINDOR</h2><p>Courage, bravery and determination.</p><button onclick="house('Gryffindor')">Explore House</button><button onclick="addPoints('Gryffindor')">Earn 10 Points</button></div>
+<div class="house sly"><h2>🐍 SLYTHERIN</h2><p>Ambition, cleverness and leadership.</p><button onclick="house('Slytherin')">Explore House</button><button onclick="addPoints('Slytherin')">Earn 10 Points</button></div>
+<div class="house rav"><h2>🦅 RAVENCLAW</h2><p>Wisdom, intelligence and creativity.</p><button onclick="house('Ravenclaw')">Explore House</button><button onclick="addPoints('Ravenclaw')">Earn 10 Points</button></div>
+<div class="house huf"><h2>🦡 HUFFLEPUFF</h2><p>Loyalty, kindness and hard work.</p><button onclick="house('Hufflepuff')">Explore House</button><button onclick="addPoints('Hufflepuff')">Earn 10 Points</button></div>
+</div>
+<div id="houseInfo" class="result"></div>
+<h3>🏆 HOUSE CUP POINTS</h3>
+<div id="points" class="result"></div>
+</section>
+
+<!-- PROFILE -->
+<section id="profile">
+<h2>🧙 MY WIZARD PROFILE</h2>
+<div id="profileInfo" class="result">Register to create your profile.</div>
+<button onclick="showProfile()">Refresh Profile</button>
+<button onclick="resetProfile()">Reset Profile</button>
+<button onclick="showAchievements()">View Achievements</button>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters">
+<h2>👥 WIZARDING CHARACTER ENCYCLOPEDIA</h2>
+<input id="characterSearch" placeholder="Search a character..." oninput="searchCharacters()">
+<div class="grid" id="characterGrid"></div>
+</section>
+
+<!-- SPELLS -->
+<section id="spells">
+<h2>✨ THE GRAND SPELL ENCYCLOPEDIA</h2>
+<p>Discover 50 magical spells.</p>
+<div class="grid" id="spellGrid"></div>
+</section>
+
+<!-- POTIONS -->
+<section id="potions">
+<h2>🧪 THE POTIONS LABORATORY</h2>
+<p>Discover famous magical potions.</p>
+<div class="grid" id="potionGrid"></div>
+<button onclick="potionQuiz()">START POTION QUIZ</button>
+<div id="potionResult" class="result"></div>
+</section>
+
+<!-- CREATURES -->
+<section id="creatures">
+<h2>🐉 MAGICAL CREATURE ENCYCLOPEDIA</h2>
+<div class="grid" id="creatureGrid"></div>
+</section>
+
+<!-- CASTLE -->
+<section id="castle">
+<h2>🏰 EXPLORE HOGWARTS CASTLE</h2>
+<div class="grid" id="castleGrid"></div>
+</section>
+
+<!-- MAP -->
+<section id="map">
+<h2>🗺️ THE MAGICAL MAP OF HOGWARTS</h2>
+<p>Select a place to discover it.</p>
+<div class="grid" id="mapGrid"></div>
+<div id="mapResult" class="result"></div>
+</section>
+
+<!-- QUIDDITCH -->
+<section id="quidditch">
+<h2>🏆 QUIDDITCH CHAMPIONSHIP</h2>
+<div class="grid">
+<button onclick="quidditch('Seeker')">Seeker Training</button>
+<button onclick="quidditch('Keeper')">Keeper Training</button>
+<button onclick="quidditch('Beater')">Beater Training</button>
+<button onclick="quidditch('Chaser')">Chaser Training</button>
+<button onclick="snitchGame()">Catch Golden Snitch</button>
+<button onclick="quidditch('Team')">Build Your Team</button>
+<button onclick="quidditch('Rules')">Learn Rules</button>
+<button onclick="quidditch('Broom')">Broomstick Training</button>
+<button onclick="quidditch('Championship')">Championship</button>
+<button onclick="quidditch('History')">Quidditch History</button>
+</div>
+<div id="quidditchResult" class="result"></div>
+</section>
+
+<!-- GAMES -->
+<section id="games">
+<h2>🎮 THE WIZARDING GAME CENTRE</h2>
+<div class="grid">
+<div class="card"><h3>🎲 Magical Dice</h3><button onclick="dice()">Roll Dice</button></div>
+<div class="card"><h3>🪙 Wizard Coin</h3><button onclick="coin()">Flip Coin</button></div>
+<div class="card"><h3>🔢 Lucky Number</h3><button onclick="lucky()">Generate Number</button></div>
+<div class="card"><h3>🔮 Mystery Box</h3><button onclick="mystery()">Open Box</button></div>
+<div class="card"><h3>🧠 Wizard Riddle</h3><button onclick="riddle()">Reveal Riddle</button></div>
+<div class="card"><h3>🧙 Wizard Name</h3><button onclick="wizardName()">Create Name</button></div>
+<div class="card"><h3>✨ Magic Challenge</h3><button onclick="challenge()">Start Challenge</button></div>
+<div class="card"><h3>🍀 Fortune Teller</h3><button onclick="fortune()">Reveal Fortune</button></div>
+<div class="card"><h3>🃏 Memory Game</h3><button onclick="memoryGame()">Start Memory Game</button></div>
+<div class="card"><h3>🔤 Spell Scramble</h3><button onclick="scramble()">Play Scramble</button></div>
+<div class="card"><h3>🎯 Target Practice</h3><button onclick="targetGame()">Play Target</button></div>
+<div class="card"><h3>🧩 Mystery Question</h3><button onclick="mysteryQuestion()">Ask Me</button></div>
+</div>
+<div id="gameResult" class="result"></div>
+<div id="memoryArea"></div>
+</section>
+
+<!-- TRIVIA -->
+<section id="trivia">
+<h2>🧠 THE ULTIMATE HARRY POTTER QUIZ</h2>
+<p>Answer 15 questions and test your wizarding knowledge.</p>
+<div id="triviaQuestion" class="result"></div>
+<div id="triviaAnswers"></div>
+<p id="triviaScore">Score: 0</p>
+<button onclick="nextTrivia()">NEXT QUESTION</button>
+<button onclick="restartTrivia()">RESTART QUIZ</button>
+</section>
+
+<!-- PATRONUS -->
+<section id="patronus">
+<h2>🦌 DISCOVER YOUR PATRONUS</h2>
+<p>Answer these questions to discover your fictional Patronus result.</p>
+<div id="patronusQuestion"></div>
+<div id="patronusAnswers"></div>
+<div id="patronusResult" class="result"></div>
+<button onclick="startPatronus()">RESTART PATRONUS QUIZ</button>
+</section>
+
+<!-- WAND -->
+<section id="wand">
+<h2>🪄 OLLIVANDERS WAND SELECTION</h2>
+<p>The wand chooses the wizard!</p>
+<div class="grid">
+<button onclick="chooseWand('Phoenix feather')">Phoenix Feather</button>
+<button onclick="chooseWand('Dragon heartstring')">Dragon Heartstring</button>
+<button onclick="chooseWand('Unicorn hair')">Unicorn Hair</button>
+<button onclick="chooseWand('Elder wood')">Elder Wood</button>
+<button onclick="chooseWand('Holly wood')">Holly Wood</button>
+<button onclick="chooseWand('Willow wood')">Willow Wood</button>
+<button onclick="chooseWand('Oak wood')">Oak Wood</button>
+<button onclick="chooseWand('Vine wood')">Vine Wood</button>
+<button onclick="randomWand()">LET THE WAND CHOOSE ME</button>
+</div>
+<div id="wandResult" class="result"></div>
+</section>
+
+<!-- SHOPS -->
+<section id="shopping">
+<h2>🛍️ DIAGON ALLEY SHOPPING STREET</h2>
+<div class="grid" id="shopGrid"></div>
+</section>
+
+<!-- PROPHECY -->
+<section id="prophecy">
+<h2>🔮 THE PROPHECY CHAMBER</h2>
+<div class="grid">
+<button onclick="prophecy('Future')">Future Vision</button>
+<button onclick="prophecy('Friendship')">Friendship Prophecy</button>
+<button onclick="prophecy('Courage')">Courage Prophecy</button>
+<button onclick="prophecy('Mystery')">Mystery Prophecy</button>
+<button onclick="prophecy('Adventure')">Adventure Prophecy</button>
+<button onclick="prophecy('Destiny')">Destiny Prophecy</button>
+</div>
+<div id="prophecyResult" class="result"></div>
+</section>
+
+<!-- BOOKS -->
+<section id="books">
+<h2>📚 THE COMPLETE BOOK COLLECTION</h2>
+<div class="grid" id="bookGrid"></div>
+</section>
+
+<!-- MOVIES -->
+<section id="movies">
+<h2>🎬 THE MAGICAL FILM COLLECTION</h2>
+<div class="grid" id="movieGrid"></div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<h2>🖼️ THE GRAND MAGICAL IMAGE GALLERY</h2>
+<p>200 fantasy and magical-themed image slots. Images load online.</p>
+<div class="grid">
+<button onclick="filterGallery('all')">All Images</button>
+<button onclick="filterGallery('castle')">Castles</button>
+<button onclick="filterGallery('forest')">Forests</button>
+<button onclick="filterGallery('night')">Night</button>
+<button onclick="filterGallery('magic')">Magic</button>
+<button onclick="filterGallery('nature')">Nature</button>
+<button onclick="randomGallery()">Random Image</button>
+<button onclick="showFavourites()">My Favourites</button>
+</div>
+<div class="gallery" id="galleryGrid"></div>
+<div id="galleryInfo" class="result"></div>
+</section>
+
+<!-- DAILY PROPHET -->
+<section id="prophet">
+<h2>📰 THE DAILY PROPHET</h2>
+<div class="result">
+<h2>THE DAILY PROPHET</h2>
+<h3>Latest Wizarding Headlines</h3>
+<p>HOGWARTS WELCOMES A NEW GENERATION OF WIZARDS!</p>
+<p>Magical creatures are being discovered across the Wizarding World.</p>
+<p>The Quidditch season promises exciting competition.</p>
+</div>
+<button onclick="news()">READ TODAY'S NEWS</button>
+<button onclick="news()">MAGICAL HEADLINES</button>
+<button onclick="news()">HOGWARTS NEWS</button>
+<button onclick="news()">SPORTS NEWS</button>
+<button onclick="news()">CREATURE NEWS</button>
+<div id="newsResult" class="result"></div>
+</section>
+
+<!-- SECRETS -->
+<section id="secrets">
+<h2>🔐 HOGWARTS SECRET DISCOVERY CENTRE</h2>
+<div class="grid" id="secretGrid"></div>
+<div id="secretResult" class="result"></div>
+<h3>Secret Password Challenge</h3>
+<input id="secretPassword" placeholder="Enter a magical password">
+<button onclick="checkSecret()">UNLOCK SECRET</button>
+<div id="passwordResult"></div>
+</section>
+
+<!-- DIARY -->
+<section id="diary">
+<h2>📔 THE WIZARD'S PERSONAL DIARY</h2>
+<p>Write your magical memories here.</p>
+<input id="diaryTitle" placeholder="Diary title">
+<textarea id="diaryText" placeholder="Write your adventure..."></textarea>
+<button onclick="saveDiary()">SAVE DIARY</button>
+<button onclick="loadDiary()">LOAD DIARY</button>
+<button onclick="clearDiary()">CLEAR DIARY</button>
+<button onclick="downloadDiary()">DOWNLOAD DIARY</button>
+<div id="diaryResult"></div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+<h2>🏅 WIZARDING ACHIEVEMENTS</h2>
+<div class="grid" id="achievementGrid"></div>
+<button onclick="showAchievements()">CHECK MY ACHIEVEMENTS</button>
+<div id="achievementResult" class="result"></div>
+</section>
+
+<!-- EXTRA ACTIVITIES -->
+<section id="activities">
+<h2>🌟 MORE MAGICAL ACTIVITIES</h2>
+<div class="grid" id="activityGrid"></div>
+<div id="activityResult" class="result"></div>
+</section>
+
+<!-- FOUNDER -->
+<section id="founder" style="text-align:center">
+<h2>👑 THE FOUNDER OF THIS WEBSITE</h2>
+<div class="card" style="padding:45px">
+<h1 style="font-size:clamp(30px,6vw,55px)">⚡ HARSHITH JAGADISHA ⚡</h1>
+<h2>CREATOR OF MY HARRY POTTER</h2>
+<p>Welcome to my magical world. This website is created for Harry Potter fans, magic lovers and explorers.</p>
+<h2>THE MAGIC NEVER ENDS!</h2>
+<button onclick="showFounder()">MEET THE FOUNDER</button>
+</div>
+</section>
+
+<footer>
+<h2>⚡ MY HARRY POTTER ⚡</h2>
+<p>Created by HARSHITH JAGADISHA</p>
+<p>Always believe in magic!</p>
+<button onclick="go('home')">BACK TO HOGWARTS</button>
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆ TOP</button>
+
+<script>
+// GENERAL
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+function say(t){alert(t)}
+function show(id,t){document.getElementById(id).innerHTML='<h3>'+t+'</h3>'}
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+
+// STUDENT REGISTRATION
+let student={name:'',age:'',city:'',blood:'',house:'Not sorted',wand:'Not selected',patronus:'Not selected'};
+let housePoints={Gryffindor:0,Slytherin:0,Ravenclaw:0,Hufflepuff:0};
+let achievements=new Set();
+let favourites=new Set();
+
+function register(){
+student.name=document.getElementById('studentName').value.trim();
+student.age=document.getElementById('studentAge').value;
+student.city=document.getElementById('studentCity').value;
+student.blood=document.getElementById('studentBlood').value;
+if(!student.name){alert('Enter your wizard name!');return}
+localStorage.setItem('hpStudent',JSON.stringify(student));
+show('admission','⚡ Congratulations '+student.name+'! Your Hogwarts admission is accepted. Visit the Sorting Hat to discover your house.');
+document.getElementById('welcome').textContent='Welcome, '+student.name+'!';
+achievements.add('Hogwarts Applicant');
+}
+function clearRegistration(){
+['studentName','studentAge','studentCity'].forEach(x=>document.getElementById(x).value='');
+}
+function showProfile(){
+show('profileInfo',`Name: ${student.name||'Not registered'}<br>Age: ${student.age||'-'}<br>Hometown: ${student.city||'-'}<br>House: ${student.house}<br>Wand: ${student.wand}<br>Patronus: ${student.patronus}`);
+}
+function resetProfile(){
+if(confirm('Reset your profile?')){
+student={name:'',age:'',city:'',blood:'',house:'Not sorted',wand:'Not selected',patronus:'Not selected'};
+localStorage.removeItem('hpStudent');showProfile();
+}}
+try{
+let saved=JSON.parse(localStorage.getItem('hpStudent'));
+if(saved){student=saved;document.getElementById('welcome').textContent='Welcome, '+student.name+'!'}
+}catch(e){}
+
+// SORTING HAT
+const questions=[
+['What is your greatest quality?',[['Courage','Gryffindor'],['Ambition','Slytherin'],['Wisdom','Ravenclaw'],['Loyalty','Hufflepuff']]],
+['You discover a mysterious door. What do you do?',[['Open it bravely','Gryffindor'],['Find what is behind it first','Slytherin'],['Study the clues','Ravenclaw'],['Ask your friends to join','Hufflepuff']]],
+['Choose a magical object.',[['Sword','Gryffindor'],['Ancient ring','Slytherin'],['Rare book','Ravenclaw'],['Golden cup','Hufflepuff']]],
+['What matters most to you?',[['Doing what is right','Gryffindor'],['Achieving your goals','Slytherin'],['Learning new things','Ravenclaw'],['Helping people','Hufflepuff']]],
+['Choose your adventure.',[['Fight a dragon','Gryffindor'],['Become a great leader','Slytherin'],['Discover an ancient mystery','Ravenclaw'],['Protect your friends','Hufflepuff']]]
+];
+let qIndex=0,scores={Gryffindor:0,Slytherin:0,Ravenclaw:0,Hufflepuff:0};
+function startSorting(){
+qIndex=0;scores={Gryffindor:0,Slytherin:0,Ravenclaw:0,Hufflepuff:0};
+show('sortResult','The Sorting Hat is thinking...');
+askSorting();
+}
+function askSorting(){
+let q=questions[qIndex];
+document.getElementById('questionArea').innerHTML='<h3>Question '+(qIndex+1)+' of 5</h3><h2>'+q[0]+'</h2>';
+document.getElementById('answerArea').innerHTML=q[1].map(a=>`<button onclick="sortAnswer('${a[1]}')">${a[0]}</button>`).join('');
+}
+function sortAnswer(h){
+scores[h]++;qIndex++;
+if(qIndex<5){askSorting();return}
+let winner=Object.keys(scores).sort((a,b)=>scores[b]-scores[a])[0];
+student.house=winner;
+localStorage.setItem('hpStudent',JSON.stringify(student));
+show('questionArea','');
+show('answerArea','');
+show('sortResult','🎩 THE SORTING HAT HAS DECIDED!<h1>'+winner.toUpperCase()+'</h1>Welcome to your new Hogwarts house!<p>Gryffindor: '+scores.Gryffindor+' | Slytherin: '+scores.Slytherin+' | Ravenclaw: '+scores.Ravenclaw+' | Hufflepuff: '+scores.Hufflepuff+'</p>');
+achievements.add('Sorted into a House');
+showProfile();
+}
+startSorting();
+
+// HOUSE CUP
+function house(h){
+let data={
+Gryffindor:'Founder: Godric Gryffindor. Values: courage and bravery.',
+Slytherin:'Founder: Salazar Slytherin. Values: ambition and determination.',
+Ravenclaw:'Founder: Rowena Ravenclaw. Values: wisdom and creativity.',
+Hufflepuff:'Founder: Helga Hufflepuff. Values: loyalty and patience.'
+};
+show('houseInfo',data[h]);
+}
+function addPoints(h){housePoints[h]+=10;show('points',JSON.stringify(housePoints));achievements.add('House Champion')}
+
+// CHARACTER ENCYCLOPEDIA
+const characters=[
+'Harry Potter','Hermione Granger','Ron Weasley','Albus Dumbledore',
+'Severus Snape','Lord Voldemort','Draco Malfoy','Ginny Weasley',
+'Luna Lovegood','Neville Longbottom','Minerva McGonagall','Rubeus Hagrid',
+'Sirius Black','Remus Lupin','Bellatrix Lestrange','Fred Weasley',
+'George Weasley','Dobby','Cedric Diggory','Cho Chang','Molly Weasley',
+'Arthur Weasley','Kingsley Shacklebolt','Nymphadora Tonks',
+'Filius Flitwick','Pomona Sprout','Argus Filch','Dolores Umbridge',
+'Gilderoy Lockhart','Viktor Krum','Fleur Delacour','Mad-Eye Moody',
+'Horace Slughorn','Lucius Malfoy','Narcissa Malfoy','Peter Pettigrew'
+];
+function characterCards(){
+document.getElementById('characterGrid').innerHTML=characters.map((x,i)=>`<div class="card"><h3>${x}</h3><p>Wizarding World character #${i+1}</p><button onclick="details('${x}')">Discover Character</button><button onclick="favouriteCharacter('${x}')">⭐ Favourite</button></div>`).join('');
+}
+function searchCharacters(){
+let q=document.getElementById('characterSearch').value.toLowerCase();
+document.querySelectorAll('#characterGrid .card').forEach(c=>c.style.display=c.innerText.toLowerCase().includes(q)?'block':'none');
+}
+function details(x){say(x+'\\nExplore this character in the Harry Potter universe.')}
+function favouriteCharacter(x){achievements.add('Character Collector');say(x+' added to your magical favourites!')}
+characterCards();
+
+// SPELL BOOK
+const spells=[
+'Lumos','Nox','Accio','Alohomora','Expelliarmus','Wingardium Leviosa',
+'Expecto Patronum','Protego','Stupefy','Reparo','Riddikulus','Incendio',
+'Aguamenti','Obliviate','Petrificus Totalus','Finite Incantatem',
+'Confundo','Episkey','Silencio','Levicorpus','Liberacorpus','Muffliato',
+'Diffindo','Engorgio','Reducio','Confringo','Impedimenta','Depulso',
+'Reducto','Arresto Momentum','Colloportus','Bombarda','Descendo',
+'Ascendio','Glisseo','Aparecium','Cave Inimicum','Homenum Revelio',
+'Specialis Revelio','Revelio','Duro','Locomotor','Tarantallegra',
+'Flagrate','Obscuro','Incarcerous','Orchideous','Serpensortia',
+'Point Me','Waddiwasi'
+];
+document.getElementById('spellGrid').innerHTML=spells.map((x,i)=>`<div class="card"><h3>✨ ${x}</h3><p>Magical spell number ${i+1}</p><button onclick="details('${x}')">Learn Spell</button><button onclick="castSpell('${x}')">Cast Spell</button></div>`).join('');
+function castSpell(x){show('gameResult','✨ You performed '+x+'!');achievements.add('Spell Caster')}
+
+// POTIONS
+const potions=['Polyjuice Potion','Felix Felicis','Amortentia','Wolfsbane Potion','Veritaserum','Draught of Living Death','Pepperup Potion','Skele-Gro','Elixir of Life','Forgetfulness Potion','Shrinking Solution','Strengthening Solution','Wideye Potion','Calming Draught','Love Potion','Mandrake Restorative'];
+document.getElementById('potionGrid').innerHTML=potions.map(x=>`<div class="card"><h3>🧪 ${x}</h3><button onclick="details('${x}')">Potion Details</button><button onclick="details('Ingredients of '+ '${x}')">Ingredients</button></div>`).join('');
+function potionQuiz(){show('potionResult','Which potion is associated with luck? Answer: Felix Felicis!')}
+
+// CREATURES
+const creatures=['Hippogriff','Phoenix','Basilisk','Thestral','Niffler','Unicorn','Dragon','Acromantula','Dementor','Bowtruckle','Grindylow','House Elf','Kneazle','Fwooper','Occamy','Graphorn','Mooncalf','Diricawl','Erumpent','Jobberknoll','Swooping Evil','Billywig','Blast-Ended Skrewt','Hinkypunk','Flobberworm'];
+document.getElementById('creatureGrid').innerHTML=creatures.map(x=>`<div class="card"><h3>🐉 ${x}</h3><button onclick="details('${x}')">Creature Guide</button><button onclick="details('${x} habitat')">Habitat</button></div>`).join('');
+
+// CASTLE AND MAP
+const locations=['Great Hall','Library','Astronomy Tower','Gryffindor Common Room','Slytherin Dungeon','Ravenclaw Tower','Hufflepuff Basement','Quidditch Pitch','Room of Requirement','Forbidden Forest','Owlery','Potions Classroom','Herbology Greenhouse','Hospital Wing','Headmaster Office','Dungeons','Clock Tower','Courtyard','Bridge','Boathouse','Hagrid Hut','Black Lake','Whomping Willow','Entrance Hall','Grand Staircase'];
+function locationCards(id){
+document.getElementById(id).innerHTML=locations.map(x=>`<div class="card"><h3>🏰 ${x}</h3><button onclick="locationInfo('${x}')">Explore Location</button></div>`).join('');
+}
+function locationInfo(x){show('mapResult','You selected: '+x+'. Discover the history and secrets of this Hogwarts location!');achievements.add('Castle Explorer')}
+locationCards('castleGrid');locationCards('mapGrid');
+
+// QUIDDITCH
+function quidditch(x){show('quidditchResult','🏆 Quidditch: '+x+' training and information.')}
+function snitchGame(){show('quidditchResult',Math.random()>.5?'⚡ YOU CAUGHT THE GOLDEN SNITCH!':'The Golden Snitch escaped! Try again.')}
+
+// GAMES
+function dice(){game('🎲 You rolled '+(1+Math.floor(Math.random()*6)))}
+function coin(){game(Math.random()>.5?'🪙 HEADS':'🪙 TAILS')}
+function lucky(){game('Your lucky number: '+(1+Math.floor(Math.random()*100)))}
+function mystery(){game(pick(['A magical wand','A Hogwarts letter','A golden key','A mysterious potion','An ancient book']))}
+function riddle(){game('Riddle: What has an eye but cannot see? Answer: A needle!')}
+function wizardName(){game(pick(['Albus','Merlin','Godric','Rowena'])+' '+pick(['Starwhisper','Moonlight','Silverwand','Stormrider']))}
+function challenge(){game('Challenge: Name three Hogwarts houses in 10 seconds!')}
+function fortune(){game(pick(['A magical adventure awaits.','Wisdom will guide your journey.','Your courage will shine.','A new friendship is near.']))}
+function targetGame(){game('🎯 Target practice complete! You earned 10 practice points.')}
+function mysteryQuestion(){game(pick(['Who is Harry’s owl?','Which house values wisdom?','What is a Patronus?']))}
+function game(t){show('gameResult',t);achievements.add('Game Explorer')}
+function memoryGame(){
+let a=['⚡','🦉','🪄','🏰','🐉','📚'];
+document.getElementById('memoryArea').innerHTML='<h3>Remember these symbols:</h3>'+a.join(' ')+'<p>Wait five seconds and then try to remember them!</p>';
+setTimeout(()=>{document.getElementById('memoryArea').innerHTML='<input id="memoryAnswer" placeholder="Type the six symbols in order"><button onclick="checkMemory()">CHECK MEMORY</button>'},5000);
+}
+function checkMemory(){
+let v=document.getElementById('memoryAnswer').value;
+game(v.includes('⚡')&&v.includes('🦉')?'Great memory!':'Keep practising your memory!');
+}
+function scramble(){game('Unscramble this magical word: G R Y F F I N D O R')}
+function dice(){game('🎲 You rolled '+(1+Math.floor(Math.random()*6)))}
+
+// TRIVIA
+const trivia=[
+['What is Harry’s owl called?',['Hedwig','Errol','Crookshanks'],'Hedwig'],
+['Which house is Harry in?',['Gryffindor','Slytherin','Ravenclaw'],'Gryffindor'],
+['Who is the Hogwarts headmaster for much of the story?',['Snape','Dumbledore','Hagrid'],'Dumbledore'],
+['What is Hermione’s cat called?',['Crookshanks','Scabbers','Trevor'],'Crookshanks'],
+['What is the Hogwarts train platform?',['9¾','10½','7'],'9¾'],
+['Who teaches Potions initially?',['Snape','Lupin','Flitwick'],'Snape'],
+['What position does Harry play?',['Seeker','Keeper','Beater'],'Seeker'],
+['Who is Ron’s sister?',['Ginny','Luna','Cho'],'Ginny'],
+['What does Lumos do?',['Creates light','Makes water','Unlocks doors'],'Creates light'],
+['What is the house animal of Ravenclaw?',['Eagle','Lion','Badger'],'Eagle'],
+['Who is Hagrid’s pet dragon called?',['Norbert','Fang','Buckbeak'],'Norbert'],
+['What is the name of the magical map?',['Marauders Map','Treasure Map','Golden Map'],'Marauders Map'],
+['What is the name of the school?',['Hogwarts','Durmstrang','Beauxbatons'],'Hogwarts'],
+['Which object catches the Seeker’s attention?',['Golden Snitch','Quaffle','Bludger'],'Golden Snitch'],
+['Who is Harry’s godfather?',['Sirius Black','Arthur Weasley','Lupin'],'Sirius Black']
+];
+let tq=0,score=0;
+function nextTrivia(){
+if(tq>=trivia.length){show('triviaQuestion','Quiz completed! Final score: '+score+'/15');document.getElementById('triviaAnswers').innerHTML='';return}
+let q=trivia[tq];
+show('triviaQuestion','Question '+(tq+1)+': '+q[0]);
+document.getElementById('triviaAnswers').innerHTML=q[1].map(x=>`<button onclick="checkTrivia('${x.replace(/'/g,"\\'")}')">${x}</button>`).join('');
+}
+function checkTrivia(x){
+let correct=x===trivia[tq][2];if(correct)score++;
+tq++;document.getElementById('triviaScore').textContent='Score: '+score;
+show('triviaAnswers',correct?'Correct! ✨':'Incorrect. Keep learning!');
+setTimeout(nextTrivia,700);
+}
+function restartTrivia(){tq=0;score=0;document.getElementById('triviaScore').textContent='Score: 0';nextTrivia()}
+nextTrivia();
+
+// PATRONUS QUIZ
+let patronusTypes=['Stag','Otter','Fox','Wolf','Dolphin','Eagle','Horse','Owl'];
+function startPatronus(){
+let q=pick(['Choose your favourite environment','Choose a quality','Choose an adventure']);
+show('patronusQuestion','<h3>'+q+'</h3>');
+document.getElementById('patronusAnswers').innerHTML=['Forest','Ocean','Mountains','Open sky'].map(x=>`<button onclick="getPatronus('${x}')">${x}</button>`).join('');
+}
+function getPatronus(x){
+student.patronus=pick(patronusTypes);
+show('patronusResult','🦌 Your fictional Patronus is: '+student.patronus+'! Your choice was '+x+'.');
+localStorage.setItem('hpStudent',JSON.stringify(student));
+achievements.add('Patronus Discovered');
+}
+startPatronus();
+
+// WAND SELECTION
+function chooseWand(x){
+student.wand=pick(['Holly','Oak','Willow','Elder','Vine','Ash'])+' wood with '+x;
+show('wandResult','🪄 Your wand: '+student.wand);
+localStorage.setItem('hpStudent',JSON.stringify(student));
+achievements.add('Wand Selected');
+}
+function randomWand(){chooseWand(pick(['Phoenix feather','Dragon heartstring','Unicorn hair']))}
+
+// DIAGON ALLEY
+const shops=['Ollivanders Wand Shop','Flourish and Blotts','Madam Malkin’s Robes','Gringotts Wizarding Bank','Honeydukes','Weasleys’ Wizard Wheezes','Quality Quidditch Supplies','Eeylops Owl Emporium','Magical Menagerie','Slug and Jiggers Apothecary','The Leaky Cauldron','Borgin and Burkes'];
+document.getElementById('shopGrid').innerHTML=shops.map(x=>`<div class="card"><h3>🛍️ ${x}</h3><button onclick="shop('${x}')">Enter Shop</button><button onclick="shop('${x}')">Explore Items</button></div>`).join('');
+function shop(x){say('Welcome to '+x+'! Explore the magical shopping street.')}
+
+// PROPHECIES
+function prophecy(x){show('prophecyResult','🔮 Your '+x+' prophecy: Great adventures await those who are brave enough to discover them!')}
+
+// BOOKS AND FILMS
+const books=['Philosopher’s Stone','Chamber of Secrets','Prisoner of Azkaban','Goblet of Fire','Order of the Phoenix','Half-Blood Prince','Deathly Hallows'];
+document.getElementById('bookGrid').innerHTML=books.map((x,i)=>`<div class="card"><h3>Book ${i+1}</h3><p>${x}</p><button onclick="details('${x}')">Explore Book</button></div>`).join('');
+const movies=[...books,'Deathly Hallows Part 2'];
+document.getElementById('movieGrid').innerHTML=movies.map((x,i)=>`<div class="card"><h3>Film ${i+1}</h3><p>${x}</p><button onclick="details('${x}')">Explore Film</button></div>`).join('');
+
+// GALLERY - 200 IMAGES
+let gallery=document.getElementById('galleryGrid');
+let categories=['castle','forest','magic','nature','night'];
+for(let i=1;i<=200;i++){
+let cat=categories[(i-1)%categories.length];
+let img=document.createElement('img');
+img.src='https://picsum.photos/seed/wizarding-world-'+i+'/500/400';
+img.alt='Magical fantasy image '+i;
+img.loading='lazy';
+img.dataset.cat=cat;
+img.onclick=()=>{
+window.open(img.src,'_blank');
+achievements.add('Gallery Explorer');
+};
+img.oncontextmenu=e=>{e.preventDefault();favourites.add(i);show('galleryInfo','Image '+i+' added to your favourites!')};
+gallery.appendChild(img);
+}
+function filterGallery(c){
+[...gallery.children].forEach(x=>x.style.display=c==='all'||x.dataset.cat===c?'block':'none');
+}
+function randomGallery(){
+let imgs=[...gallery.children];
+let x=pick(imgs);
+show('galleryInfo','Your random magical image has been selected. Open the gallery image to view it.');
+x.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function showFavourites(){show('galleryInfo','Favourite image numbers: '+[...favourites].join(', '))}
+
+// DAILY PROPHET
+function news(){show('newsResult',pick(['Hogwarts students prepare for another exciting school year!','Quidditch fans celebrate a thrilling season!','A mysterious creature has been spotted near the Forbidden Forest!','New discoveries are being made in the Hogwarts library!']))}
+
+// SECRET ROOMS
+const secrets=['Chamber of Secrets','Room of Requirement','Marauders Map','Invisibility Cloak','Deathly Hallows','Horcruxes','Forbidden Forest','Gringotts','Platform 9¾','Shrieking Shack','Mirror of Erised','Cave of Horcruxes','Department of Mysteries','Chamber of Prophecies','Black Family House'];
+document.getElementById('secretGrid').innerHTML=secrets.map(x=>`<div class="card"><h3>🔐 ${x}</h3><button onclick="secret('${x}')">Discover Secret</button></div>`).join('');
+function secret(x){show('secretResult','You discovered: '+x+'. Explore this mystery in the Wizarding World!');achievements.add('Secret Finder')}
+function checkSecret(){
+let x=document.getElementById('secretPassword').value.toLowerCase();
+show('passwordResult',x==='always'?'✨ Secret unlocked!':'Incorrect password. Try again!');
+}
+
+// DIARY
+function saveDiary(){
+localStorage.setItem('hpDiaryTitle',document.getElementById('diaryTitle').value);
+localStorage.setItem('hpDiaryText',document.getElementById('diaryText').value);
+show('diaryResult','Your magical diary has been saved in this browser.');
+achievements.add('Diary Writer');
+}
+function loadDiary(){
+document.getElementById('diaryTitle').value=localStorage.getItem('hpDiaryTitle')||'';
+document.getElementById('diaryText').value=localStorage.getItem('hpDiaryText')||'';
+}
+function clearDiary(){
+document.getElementById('diaryTitle').value='';
+document.getElementById('diaryText').value='';
+}
+function downloadDiary(){
+let text=document.getElementById('diaryTitle').value+'\\n'+document.getElementById('diaryText').value;
+let a=document.createElement('a');
+a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));
+a.download='wizard-diary.txt';a.click();URL.revokeObjectURL(a.href);
+}
+
+// ACHIEVEMENTS
+const awards=['Hogwarts Applicant','Sorted into a House','House Champion','Character Collector','Spell Caster','Castle Explorer','Game Explorer','Patronus Discovered','Wand Selected','Gallery Explorer','Secret Finder','Diary Writer'];
+document.getElementById('achievementGrid').innerHTML=awards.map(x=>`<div class="card"><h3>🏅 ${x}</h3><button onclick="details('${x}')">Achievement Details</button></div>`).join('');
+function showAchievements(){show('achievementResult','Unlocked achievements: '+[...achievements].join(', '))}
+
+// EXTRA ACTIVITIES - 40 MORE BUTTONS
+const activities=[
+'Daily Challenge','Wizard Personality','Magical Weather','Owl Messenger',
+'Spell Practice','Potion Practice','House Quiz','Creature Quiz',
+'Wizard Crossword','Magic Word Search','Magical Calendar','Study Planner',
+'Favourite Spell','Favourite Character','Favourite House','Dream School',
+'Fantasy Story','Wizard Poem','Magic Dictionary','House Motto',
+'Design a Crest','Create a Team','Quidditch Prediction','Mystery Character',
+'Magical Countdown','Castle Tour','Secret Diary Prompt','Owl Post',
+'Wizarding Etiquette','Spell of the Day','Potion of the Day','Creature of the Day',
+'History Challenge','Memory Challenge','Adventure Generator','Magic Fortune',
+'House Pride','Daily Inspiration','Wizard Name Generator','Great Hall Feast'
+];
+document.getElementById('activityGrid').innerHTML=activities.map(x=>`<div class="card"><h3>✨ ${x}</h3><button onclick="activity('${x}')">Launch Activity</button></div>`).join('');
+function activity(x){
+show('activityResult','✨ '+x+'<p>'+pick(['Your challenge begins now!','Discover something new today!','A new magical adventure awaits!','Keep exploring the Wizarding World!'])+'</p>');
+achievements.add('Activity Explorer');
+}
+
+// FACTS
+const facts=[
+'Hogwarts has four houses.',
+'Hedwig is Harry’s snowy owl.',
+'The Hogwarts Express leaves from Platform 9¾.',
+'The Golden Snitch is caught by the Seeker.',
+'The Sorting Hat chooses student houses.',
+'The Room of Requirement appears when needed.',
+'The Marauders Map reveals people in Hogwarts.',
+'The Patronus Charm can repel Dementors.'
+];
+function dailyFact(){show('daily','✨ '+pick(facts))}
+function showFounder(){say('Website Founder: HARSHITH JAGADISHA')}
+
+// INITIALIZE
+showProfile();
+show('points',JSON.stringify(housePoints));
+</script>
+</body>
+</html>
